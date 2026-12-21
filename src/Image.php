@@ -40,6 +40,10 @@ class Image
 
     public function srcset(): string
     {
+        if (! Config::hasZone()) {
+            return '';
+        }
+
         $sources = [];
         foreach (Config::breakpoints() as $breakpoint) {
             if ($this->width && ($breakpoint > $this->width)) {
@@ -64,6 +68,10 @@ class Image
     public function url(array $settings = []): string
     {
         $url = apply_filters(self::URL_FILTER, $this->url);
+        if (! Config::hasZone()) {
+            return $url;
+        }
+
         return Config::resizer()->buildUrl($url, array_merge($this->settings, $settings));
     }
 
