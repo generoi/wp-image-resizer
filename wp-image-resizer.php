@@ -3,7 +3,7 @@
 Plugin Name:        WP Image Resizer
 Plugin URI:         http://genero.fi
 Description:        A plugin which provides dynamic image sizes through a CDN
-Version:            1.0.0
+Version:            1.5.3
 Author:             Genero
 Author URI:         http://genero.fi/
 License:            MIT License

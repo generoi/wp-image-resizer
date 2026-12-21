@@ -14,7 +14,9 @@ Note that you'll need to manage the `loading` attribute yourself. Only tags with
 `loading="lazy"` will get rewritten to use `lozad.js`. You should ensure that
 the LCP blocks have `loading="eager"` or no `loading` attribute at all.
 
-`IMAGERESIZER_ZONE` environment variable is required.
+`IMAGERESIZER_ZONE` environment variable is required. Without it the plugin
+turns itself off and images are served unresized, with a PHP warning outside
+`local` and `development` environments.
 
 ### Environment variables
 
