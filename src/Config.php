@@ -31,22 +31,7 @@ class Config
 
     public static function enabled(): bool
     {
-        if (is_admin() || env('IMAGERESIZER_DISABLED')) {
-            return false;
-        }
-
-        // Without a zone there is nowhere to send images, so serve them
-        // unresized rather than fatal. Outside local development that is a
-        // misconfiguration worth seeing in the logs.
-        if (! self::hasZone()) {
-            if (! in_array(wp_get_environment_type(), ['local', 'development'], true)) {
-                trigger_error('IMAGERESIZER_ZONE environment variable missing, images are served unresized', E_USER_WARNING);
-            }
-
-            return false;
-        }
-
-        return true;
+        return ! is_admin() && ! env('IMAGERESIZER_DISABLED');
     }
 
     /**
