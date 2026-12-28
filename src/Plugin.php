@@ -49,7 +49,22 @@ class Plugin
             return;
         }
 
-        foreach ($this->rewriters() as $rewriter) {
+        $rewriters = $this->rewriters();
+
+        // Without a zone there is nowhere to send images, so serve them
+        // unresized rather than fatal. Lazy loading and preloading don't need
+        // one. Outside local development a site that does resize images is
+        // misconfigured, which is worth seeing in the logs.
+        $resizing = array_intersect($rewriters, [InlineStyles::class, Urls::class]);
+        if ($resizing && ! Config::hasZone()) {
+            if (! in_array(wp_get_environment_type(), ['local', 'development'], true)) {
+                trigger_error('IMAGERESIZER_ZONE environment variable missing, images are served unresized', E_USER_WARNING);
+            }
+
+            $rewriters = array_diff($rewriters, $resizing);
+        }
+
+        foreach ($rewriters as $rewriter) {
             $this->rewriters[$rewriter] = new $rewriter;
         }
     }
